@@ -1,0 +1,581 @@
+<!doctype html>
+<!-- translate="no": у сайта свой русский перевод, автопереводчик браузера его только портит -->
+<html lang="en" class="no-js" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <!-- Если JS работает — убираем класс no-js (без JS молния не показывается) -->
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SE1 — Made for grey days</title>
+  <meta name="description" content="SE1 — oversized streetwear from Southwark, London. London Noir: trench coats, heavyweight hoodies and raw denim made for grey days.">
+  <meta name="theme-color" content="#13171B">
+
+  <!-- Иконка вкладки (сделана из логотипа) -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/favicon-64.png">
+
+  <!-- Логотип и фото первого экрана грузим заранее -->
+  <link rel="preload" as="image" href="assets/se1-logo-london.webp" type="image/webp">
+
+  <!-- Шрифты: все три поддерживают кириллицу -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- Зерно плёнки поверх всей страницы -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ 0. ШАПКА ============ -->
+  <header class="site-header" id="site-header">
+    <!-- Полоса объявлений: часть шапки, поэтому прячется вместе с ней во время интро -->
+    <p class="announce"><span data-i18n="announce.ship">Free UK shipping over £150</span><span class="announce__drop"> · <span data-i18n="announce.drop">Drop 01 out now</span></span></p>
+    <div class="site-header__inner">
+      <!-- Логотип: картинка + её копия со свечением (на десктопе мягко пульсирует, см. CSS) -->
+      <a class="site-header__logo" href="#hero" aria-label="SE1 — back to top" data-i18n-attr="aria-label:a11y.home">
+        <span class="brand-logo brand-logo--mark">
+          <img class="brand-logo__glow" src="assets/se1-logo-mark.webp" width="2641" height="522" alt="" aria-hidden="true" decoding="async">
+          <img class="brand-logo__img" src="assets/se1-logo-mark.webp" width="2641" height="522" alt="SE1" decoding="async">
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-i18n-attr="aria-label:a11y.mainNav">
+        <ul class="site-nav__list">
+          <li><a href="#catalog" data-i18n="nav.collection">Collection</a></li>
+          <li><a href="#lookbook" data-i18n="nav.lookbook">Lookbook</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><button type="button" class="site-nav__btn" data-open-sizes data-i18n="nav.sizes">Sizes</button></li>
+          <!-- На телефоне язык переключается здесь (в шапке он скрыт, см. CSS «8б») -->
+          <li class="site-nav__lang">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+              <span class="lang-switch__sep" aria-hidden="true">/</span>
+              <button type="button" class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="site-header__tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-switch__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+
+        <!-- Корзина текстом: «Bag (1)» / «Корзина (1)». При наведении — хромированный блик -->
+        <button type="button" class="cart-btn chrome-sweep" id="cart-open" aria-live="polite">
+          <span class="cart-btn__label" id="cart-count">Bag (0)</span>
+        </button>
+
+        <button type="button" class="burger" id="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Menu" data-i18n-attr="aria-label:a11y.menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!--
+      ============ 1. ИНТРО «МОЛНИЯ» ============
+      Ткань лежит поверх страницы (position: fixed) и НЕ двигается.
+      Едет только бегунок; над ним по двум плавным кривым раскрывается разрез,
+      ниже — молния застёгнута. Логика — js/main.js → initIntro.
+    -->
+    <div class="zip" id="intro">
+      <!-- Ткань: один неподвижный слой на весь экран. Разрез в ней вырезает
+           clip-path, который main.js пересчитывает каждый кадр от положения бегунка. -->
+      <div class="zip__fabric" id="zip-fabric" aria-hidden="true">
+        <!-- бирка пришита к ткани и никуда не едет -->
+        <div class="zip__label">
+          <img class="zip__label-logo" src="assets/se1-logo-mark.webp" width="2641" height="522" alt="SE1" decoding="async">
+          <span>LONDON · DROP_01</span>
+          <span>MADE FOR GREY DAYS</span>
+        </div>
+      </div>
+
+      <!-- Canvas поверх ткани: тесьма, строчка, кромка, тень в разрезе, складки и хромированные зубчики -->
+      <canvas class="zip__canvas" id="zip-canvas" aria-hidden="true"></canvas>
+
+      <!-- Бегунок: полированный хром, как у логотипа.
+           .zip__glint — блики, которые слегка смещаются при прокрутке (main.js) -->
+      <div class="zip__slider" aria-hidden="true">
+        <svg viewBox="0 0 64 150">
+          <defs>
+            <!-- хром: резкие чередования белого, серебра и почти чёрного -->
+            <linearGradient id="chrome-h" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1A1E23"/>
+              <stop offset=".1" stop-color="#8E979F"/>
+              <stop offset=".22" stop-color="#F7FAFC"/>
+              <stop offset=".34" stop-color="#A3ACB4"/>
+              <stop offset=".47" stop-color="#1F2328"/>
+              <stop offset=".58" stop-color="#4E565E"/>
+              <stop offset=".71" stop-color="#E6ECF0"/>
+              <stop offset=".83" stop-color="#FFFFFF"/>
+              <stop offset=".93" stop-color="#7A838C"/>
+              <stop offset="1" stop-color="#202429"/>
+            </linearGradient>
+            <linearGradient id="chrome-v" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+              <stop offset=".18" stop-color="#FFFFFF" stop-opacity="0"/>
+              <stop offset=".7" stop-color="#000000" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000000" stop-opacity=".55"/>
+            </linearGradient>
+            <linearGradient id="chrome-tab" x1="0" y1="0" x2="1" y2=".25">
+              <stop offset="0" stop-color="#23272C"/>
+              <stop offset=".18" stop-color="#C4CCD3"/>
+              <stop offset=".32" stop-color="#FFFFFF"/>
+              <stop offset=".46" stop-color="#6C747C"/>
+              <stop offset=".6" stop-color="#15181C"/>
+              <stop offset=".76" stop-color="#9AA3AB"/>
+              <stop offset=".9" stop-color="#F2F5F8"/>
+              <stop offset="1" stop-color="#3A4047"/>
+            </linearGradient>
+            <radialGradient id="chrome-glint">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+              <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- корпус -->
+          <path d="M5 6C5 1 59 1 59 6L51 52C49 59 15 59 13 52Z" fill="url(#chrome-h)" stroke="#0B0D10" stroke-width="1.1"/>
+          <path d="M5 6C5 1 59 1 59 6L51 52C49 59 15 59 13 52Z" fill="url(#chrome-v)"/>
+          <!-- канавка по центру корпуса -->
+          <path d="M20 10H44L40.5 44H23.5Z" fill="#0B0D10" opacity=".35"/>
+          <path d="M21.5 11.5H42.5" stroke="#FFFFFF" stroke-width=".8" opacity=".7"/>
+          <!-- фаска по верхнему краю -->
+          <path d="M7.5 6.2C20 3.6 44 3.6 56.5 6.2" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+          <g class="zip__glint">
+            <ellipse cx="20" cy="22" rx="4.5" ry="15" fill="url(#chrome-glint)"/>
+          </g>
+
+          <!-- ушко -->
+          <rect x="25" y="38" width="14" height="18" rx="6" fill="url(#chrome-h)" stroke="#0B0D10" stroke-width="1.1"/>
+
+          <!-- язычок (качается отдельно) -->
+          <g class="zip__tab">
+            <path d="M23 50H41A4 4 0 0 1 45 54L43 132A10 10 0 0 1 33 142H31A10 10 0 0 1 21 132L19 54A4 4 0 0 1 23 50Z" fill="url(#chrome-tab)" stroke="#0B0D10" stroke-width="1.1"/>
+            <path d="M23 50H41A4 4 0 0 1 45 54L43 132A10 10 0 0 1 33 142H31A10 10 0 0 1 21 132L19 54A4 4 0 0 1 23 50Z" fill="url(#chrome-v)" opacity=".6"/>
+            <rect x="27" y="56" width="10" height="16" rx="5" fill="#0B0D10"/>
+            <rect x="28" y="57" width="8" height="14" rx="4" fill="none" stroke="#9AA3AB" stroke-width=".6"/>
+            <path d="M22.6 78L24.4 131" stroke="#FFFFFF" stroke-width="1" opacity=".75"/>
+            <g class="zip__glint zip__glint--tab">
+              <ellipse cx="36" cy="104" rx="3.5" ry="20" fill="url(#chrome-glint)"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <p class="tech zip__corner zip__corner--tl" aria-hidden="true">[ SE1 // LONDON ]</p>
+      <p class="tech zip__corner zip__corner--tr" aria-hidden="true">[ DROP_01 ]<br>[ SERIES: GREY DAYS ]</p>
+
+      <p class="zip__hint">
+        <span data-i18n="intro.hint">Scroll to unzip</span>
+        <span class="zip__hint-arrow" aria-hidden="true">↓</span>
+      </p>
+      <button type="button" class="zip__skip" id="intro-skip" data-i18n="intro.skip">Skip intro</button>
+    </div>
+
+    <!-- Тонкая «бетонная» рамка по краям (только на десктопе) -->
+    <div class="frame">
+
+      <!--
+        .reveal — «сцена» хиро. Пока молния расстёгивается, хиро стоит на месте
+        (position: sticky), а пустой .reveal__spacer даёт длину прокрутки.
+      -->
+      <div class="reveal">
+        <div class="reveal__sticky">
+          <div class="page page--top">
+
+        <!-- ============ 2. ХИРО ============ -->
+        <section class="hero" id="hero" tabindex="-1" aria-labelledby="hero-title">
+          <div class="hero__corners" aria-hidden="true">
+            <p class="tech hero__corner hero__corner--tl">[ ACTIVE: DROP_01 ] [ SERIES ]</p>
+            <p class="tech hero__corner hero__corner--tr">[ NEW COLLECTION ]<br>[ SERIES: GREY DAYS ]<br>[ OVERSIZED ]</p>
+            <div class="hero__corner hero__corner--bl">
+              <span class="barcode"></span>
+              <span class="tech">©2026 SE1</span>
+            </div>
+            <p class="tech hero__corner hero__corner--br">[ 51.5033° N ]<br>[ 0.0890° W ]</p>
+          </div>
+
+          <h1 class="visually-hidden" id="hero-title">SE1 — Made for grey days</h1>
+
+          <div class="hero__logo">
+            <span class="brand-logo brand-logo--london brand-logo--hero">
+              <img class="brand-logo__glow" src="assets/se1-logo-london.webp" width="2641" height="695" alt="" aria-hidden="true" decoding="async">
+              <img class="brand-logo__img" src="assets/se1-logo-london.webp" width="2641" height="695" alt="SE1" decoding="async" fetchpriority="high">
+            </span>
+          </div>
+
+          <div class="hero__stage">
+            <div class="hero__cards">
+              <!-- data-look — id товара, его фото подставит main.js -->
+              <div class="ph-card ph-card--side" data-look="fog-zip"></div>
+              <div class="ph-card ph-card--main" data-look="savile-coat"></div>
+              <div class="ph-card ph-card--side" data-look="bermondsey-baggy"></div>
+            </div>
+
+            <p class="display hero__head hero__head--left" aria-hidden="true">
+              <span data-i18n="hero.left1">Not for</span>
+              <span data-i18n="hero.left2">everyone</span>
+            </p>
+            <p class="display hero__head hero__head--right" aria-hidden="true">
+              <span data-i18n="hero.right1">Made for</span>
+              <span data-i18n="hero.right2">grey days</span>
+            </p>
+          </div>
+
+          <p class="mono-text hero__text" data-i18n="hero.text">We don’t dress for the sun. Heavyweight cotton, raw denim and wool, cut oversized for a city that never dries out. Designed in Southwark. Worn after dark.</p>
+        </section>
+
+          </div><!-- /.page--top -->
+        </div><!-- /.reveal__sticky -->
+        <div class="reveal__spacer" aria-hidden="true"></div>
+      </div><!-- /.reveal -->
+
+      <div class="page">
+
+        <!-- ============ 3. БЕГУЩАЯ СТРОКА ============
+             Текст повторён дважды: дорожка едет на 50% и незаметно начинается заново -->
+        <div class="marquee chrome-line" aria-hidden="true">
+          <div class="marquee__track">
+            <span class="marquee__item">LONDON SE1 <i>—</i> OVERSIZED <i>—</i> DROP 01 <i>—</i> MADE FOR GREY DAYS <i>—</i>&nbsp;</span>
+            <span class="marquee__item">LONDON SE1 <i>—</i> OVERSIZED <i>—</i> DROP 01 <i>—</i> MADE FOR GREY DAYS <i>—</i>&nbsp;</span>
+            <span class="marquee__item">LONDON SE1 <i>—</i> OVERSIZED <i>—</i> DROP 01 <i>—</i> MADE FOR GREY DAYS <i>—</i>&nbsp;</span>
+            <span class="marquee__item">LONDON SE1 <i>—</i> OVERSIZED <i>—</i> DROP 01 <i>—</i> MADE FOR GREY DAYS <i>—</i>&nbsp;</span>
+          </div>
+        </div>
+
+        <!-- ============ 4. ГЛАВНЫЙ ТОВАР: MIST TRENCH (графит, журнальная подача) ============
+             Слева — заголовок, в центре — фото 4:5 в тонкой хромированной рамке,
+             справа — аккуратный блок покупки. Данные берутся из products.js. -->
+        <section class="section featured chrome-line" id="featured" aria-labelledby="featured-title">
+          <div class="featured__grid">
+            <div class="featured__intro">
+              <h2 class="display featured__title" id="featured-title">
+                <span data-i18n="featured.t1">When London</span>
+                <span data-i18n="featured.t2">goes grey,</span>
+                <span class="featured__title-dim" data-i18n="featured.t3">we go out</span>
+              </h2>
+              <p class="featured__note" data-i18n="featured.note">The rain doesn’t stop us. It sets the pace.</p>
+            </div>
+
+            <figure class="featured__media">
+              <!-- внешний блок двигает параллакс, внутренний — рамка с фото -->
+              <div class="featured__parallax">
+                <div class="featured__frame reveal-photo" id="featured-visual"></div>
+              </div>
+            </figure>
+
+            <div class="featured__buy">
+              <p class="featured__name" id="featured-name">Mist Trench</p>
+              <p class="featured__type" id="featured-type">Outerwear</p>
+              <p class="featured__sku" id="featured-sku">SE1-014</p>
+              <p class="featured__price" id="featured-price">£280</p>
+              <ul class="featured__specs" id="featured-specs"></ul>
+              <fieldset class="sizes" id="featured-sizes"></fieldset>
+              <p class="card__hint" id="featured-hint" aria-live="polite"></p>
+              <button type="button" class="btn btn--primary chrome-sweep featured__add" id="featured-add">
+                <span data-i18n="featured.addLabel">Add to bag</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 5. КАТАЛОГ (светлый «бетон») ============ -->
+        <section class="section catalog chrome-line" id="catalog" aria-labelledby="catalog-title">
+          <div class="section__head">
+            <div>
+              <p class="section__kicker" data-i18n="catalog.tagline">No sun required</p>
+              <h2 class="display section__title catalog__title" id="catalog-title">
+                <img class="catalog__logo" src="assets/se1-logo-mark.webp" width="2641" height="522" alt="SE1" loading="lazy" decoding="async">
+                <span data-i18n="catalog.word">Inventory</span>
+              </h2>
+            </div>
+            <p class="catalog__count" id="catalog-count" aria-live="polite">16 items</p>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter" data-i18n-attr="aria-label:catalog.filterLabel">
+            <button type="button" class="filters__btn" data-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+            <button type="button" class="filters__btn" data-filter="zip" aria-pressed="false" data-i18n="filter.zip">Zips</button>
+            <button type="button" class="filters__btn" data-filter="hoodie" aria-pressed="false" data-i18n="filter.hoodie">Hoodies</button>
+            <button type="button" class="filters__btn" data-filter="jeans" aria-pressed="false" data-i18n="filter.jeans">Jeans</button>
+            <button type="button" class="filters__btn" data-filter="top" aria-pressed="false" data-i18n="filter.top">Outerwear &amp; acc.</button>
+          </div>
+
+          <!-- Карточки создаются из js/products.js (см. renderCatalog в main.js).
+               Карточка = фото + название + цена; клик открывает быстрый просмотр -->
+          <div class="catalog__grid" id="catalog-grid"></div>
+        </section>
+
+        <!-- ============ 6. ЛУКБУК «Streets of SE1» (ночная) ============
+             На десктопе секция закрепляется, и кадры едут вбок при прокрутке вниз.
+             На телефоне — обычная горизонтальная прокрутка пальцем. -->
+        <section class="night lookbook chrome-line" id="lookbook" aria-labelledby="lookbook-title">
+          <div class="fog" aria-hidden="true"><span class="fog__layer fog__layer--1"></span><span class="fog__layer fog__layer--2"></span></div>
+
+          <div class="lookbook__head">
+            <div>
+              <p class="section__kicker" data-i18n="lookbook.sub">Streets of SE1</p>
+              <h2 class="display section__title" id="lookbook-title" data-i18n="lookbook.title">Southwark after dark</h2>
+              <p class="lookbook__lead" data-i18n="lookbook.lead">Night-time Southwark through CCTV</p>
+            </div>
+            <p class="lookbook__hint">
+              <span class="lookbook__hint--desk" data-i18n="lookbook.hint">Keep scrolling →</span>
+              <span class="lookbook__hint--mob" data-i18n="lookbook.hintMobile">Swipe →</span>
+            </p>
+          </div>
+
+          <div class="lookbook__viewport" id="lookbook-viewport" tabindex="0" role="region" aria-label="Lookbook" data-i18n-attr="aria-label:lookbook.region">
+            <ol class="lookbook__track" id="lookbook-track"></ol>
+          </div>
+        </section>
+
+        <!-- ============ 7. О БРЕНДЕ (стальной серо-синий, лёгкий туман) ============ -->
+        <section class="section about chrome-line" id="about" aria-labelledby="about-title">
+          <div class="fog" aria-hidden="true"><span class="fog__layer fog__layer--1"></span><span class="fog__layer fog__layer--2"></span><span class="fog__layer fog__layer--3"></span></div>
+
+          <div class="about__grid">
+            <div class="about__head">
+              <p class="tech section__label">[ FILE: ORIGIN ]</p>
+              <h2 class="display section__title" id="about-title" data-i18n="about.title">Born in the drizzle</h2>
+              <ul class="about__meta" aria-label="Facts" data-i18n-attr="aria-label:about.facts">
+                <li>Est. 2026</li>
+                <li>Southwark, London SE1</li>
+                <li>51.5033° N / 0.0890° W</li>
+                <li data-i18n="about.rain">≈ 150 rainy days a year</li>
+              </ul>
+            </div>
+            <div class="about__text">
+              <p class="about__lead" data-i18n="about.p1">SE1 started under a railway arch in Southwark, somewhere between Borough Market and the river. The arch drips all year round. A train rolls overhead every four minutes. You learn to dress for it.</p>
+              <p data-i18n="about.p2">London doesn’t do sunshine on schedule. It does drizzle, low cloud and wet tarmac reflecting street lamps at five in the afternoon in November. So we stopped waiting for better weather and started designing for this one.</p>
+              <p data-i18n="about.p3">We took what this city has worn for a century — the trench, the overcoat, the black umbrella — and cut it the way the streets wear clothes now: heavy, oversized, hood up, collar high. Savile Row heritage, street cut.</p>
+              <p data-i18n="about.p4">Every piece is built to look better on a grey day than on a bright one. Dense cotton that holds its shape in the wind. Denim that darkens in the rain. Colours borrowed from concrete, river and sky. Made for grey days — which, around here, is most of them.</p>
+            </div>
+          </div>
+
+          <p class="display about__outline" aria-hidden="true" data-i18n="footer.slogan">Made for grey days</p>
+        </section>
+
+        <!-- ============ 9. ФУТЕР ============ -->
+        <footer class="footer chrome-line" id="footer">
+          <div class="footer__top">
+            <span class="brand-logo brand-logo--london brand-logo--footer">
+              <img class="brand-logo__glow" src="assets/se1-logo-london.webp" width="2641" height="695" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <img class="brand-logo__img" src="assets/se1-logo-london.webp" width="2641" height="695" alt="SE1" loading="lazy" decoding="async">
+            </span>
+            <p class="display footer__slogan" data-i18n="footer.slogan">Made for grey days</p>
+          </div>
+
+          <div class="footer__grid">
+            <!-- Подписка (демо: никуда не отправляется) -->
+            <form class="newsletter" id="newsletter" novalidate>
+              <h3 class="footer__h" data-i18n="footer.hNews">Drop list</h3>
+              <p class="newsletter__text" data-i18n="news.text">New drops land when the weather turns. Leave your email and hear it first.</p>
+              <div class="newsletter__row">
+                <label for="news-email" class="visually-hidden" data-i18n="news.label">Email address</label>
+                <input id="news-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@mail.com" aria-describedby="news-msg">
+                <button type="submit" class="btn btn--primary" data-i18n="news.submit">Subscribe</button>
+              </div>
+              <p class="newsletter__msg" id="news-msg" role="status" aria-live="polite"></p>
+            </form>
+
+            <nav class="footer__col" aria-label="Footer" data-i18n-attr="aria-label:a11y.footerNav">
+              <h3 class="footer__h" data-i18n="footer.hNav">Index</h3>
+              <ul class="footer__links">
+                <li><a href="#catalog" data-i18n="nav.collection">Collection</a></li>
+                <li><a href="#lookbook" data-i18n="nav.lookbook">Lookbook</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><button type="button" class="footer__link-btn" data-open-sizes data-i18n="nav.sizes">Sizes</button></li>
+              </ul>
+            </nav>
+
+            <div class="footer__col">
+              <h3 class="footer__h" data-i18n="footer.hSocial">Social</h3>
+              <!-- Соцсети — заглушки: ссылки никуда не ведут -->
+              <ul class="footer__links">
+                <li><a href="#" data-placeholder>Instagram</a></li>
+                <li><a href="#" data-placeholder>TikTok</a></li>
+                <li><a href="#" data-placeholder>YouTube</a></li>
+                <li><a href="#" data-placeholder>Telegram</a></li>
+              </ul>
+            </div>
+
+            <div class="footer__col">
+              <h3 class="footer__h" data-i18n="footer.hLang">Language</h3>
+              <div class="lang-switch lang-switch--footer" role="group" aria-label="Language">
+                <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+                <span class="lang-switch__sep" aria-hidden="true">/</span>
+                <button type="button" class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer__bottom">
+            <span class="tech">[ SE1 // LONDON ]</span>
+            <span class="tech tech--dim" data-i18n="footer.concept">[ Portfolio concept · not a real brand ]</span>
+            <span class="footer__mark">
+              <span class="barcode"></span>
+              <span class="tech">©<span id="year">2026</span> SE1</span>
+            </span>
+          </div>
+        </footer>
+
+      </div><!-- /.page -->
+    </div><!-- /.frame -->
+  </main>
+
+  <!-- ============ КОРЗИНА (выезжающая панель) ============ -->
+  <div class="drawer" id="cart" hidden>
+    <div class="drawer__backdrop" data-close-cart></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" data-view="cart">
+      <header class="drawer__head">
+        <h2 class="display drawer__title" id="cart-title" data-i18n="cart.title">Bag</h2>
+        <span class="drawer__count" id="cart-head-count">(0)</span>
+        <button type="button" class="icon-btn drawer__close" data-close-cart aria-label="Close bag" data-i18n-attr="aria-label:cart.close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </header>
+
+      <!-- Вид 1: список товаров -->
+      <div class="drawer__view drawer__view--cart">
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="cart-empty" id="cart-empty">
+          <p class="drawer__label" data-i18n="cart.emptyLabel">Your bag is empty</p>
+          <p class="cart-empty__text" data-i18n="cart.empty">Empty — like Borough Market at 4 am.</p>
+          <button type="button" class="btn btn--ghost" data-close-cart data-i18n="cart.emptyCta">Back to collection</button>
+        </div>
+        <div class="drawer__foot" id="cart-foot">
+          <!-- Прогресс до бесплатной доставки (от £150) -->
+          <div class="ship" id="ship">
+            <p class="ship__text" id="ship-text" aria-live="polite"></p>
+            <div class="ship__bar" aria-hidden="true"><span class="ship__fill" id="ship-fill"></span></div>
+          </div>
+          <div class="cart-total">
+            <span data-i18n="cart.total">Total</span>
+            <span id="cart-total">£0</span>
+          </div>
+          <p class="drawer__note" data-i18n="cart.note">Demo store — no real payment</p>
+          <button type="button" class="btn btn--primary chrome-sweep" id="checkout-start" data-i18n="cart.checkout">Checkout</button>
+        </div>
+      </div>
+
+      <!-- Вид 2: оформление -->
+      <div class="drawer__view drawer__view--checkout">
+        <button type="button" class="drawer__back" data-view-go="cart">
+          <span aria-hidden="true">←</span> <span data-i18n="checkout.back">Back to bag</span>
+        </button>
+        <h3 class="display drawer__subtitle" id="checkout-title" tabindex="-1" data-i18n="checkout.title">Checkout</h3>
+        <form class="checkout" id="checkout-form" novalidate>
+          <div class="field">
+            <label for="co-name" data-i18n="checkout.name">Full name</label>
+            <input id="co-name" name="name" type="text" autocomplete="name" aria-describedby="co-name-err">
+            <p class="field__err" id="co-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="co-email" data-i18n="checkout.email">Email</label>
+            <input id="co-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="co-email-err">
+            <p class="field__err" id="co-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="co-address" data-i18n="checkout.address">Delivery address</label>
+            <textarea id="co-address" name="address" rows="3" autocomplete="street-address" aria-describedby="co-address-err"></textarea>
+            <p class="field__err" id="co-address-err"></p>
+          </div>
+          <div class="cart-total">
+            <span data-i18n="cart.total">Total</span>
+            <span id="checkout-total">£0</span>
+          </div>
+          <button type="submit" class="btn btn--primary" data-i18n="checkout.submit">Place order</button>
+          <p class="drawer__note" data-i18n="checkout.demo">Demo — no real payment</p>
+        </form>
+      </div>
+
+      <!-- Вид 3: успех -->
+      <div class="drawer__view drawer__view--success">
+        <p class="drawer__label" data-i18n="success.label">Order confirmed</p>
+        <h3 class="display drawer__subtitle" id="success-title" tabindex="-1" data-i18n="success.title">Order placed (demo)</h3>
+        <p class="cart-empty__text" data-i18n="success.text">Thank you. Nothing will actually be shipped — this is a portfolio demo. But the umbrella was a good call.</p>
+        <p class="drawer__note" id="order-number"></p>
+        <button type="button" class="btn btn--primary" data-close-cart data-i18n="success.continue">Continue shopping</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ 8. РАЗМЕРНАЯ СЕТКА (модальное окно) ============ -->
+  <div class="modal" id="sizes-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="sizes-title" tabindex="-1">
+      <header class="modal__head">
+        <div>
+          <p class="modal__kicker">Unisex · XS–XXL</p>
+          <h2 class="display modal__title" id="sizes-title" data-i18n="sizes.title">Size guide</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close size guide" data-i18n-attr="aria-label:sizes.close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Category" data-i18n-attr="aria-label:sizes.category">
+        <button type="button" class="tabs__btn" role="tab" id="tab-tops" aria-controls="panel-tops" aria-selected="true" data-i18n="sizes.tops">Tops</button>
+        <button type="button" class="tabs__btn" role="tab" id="tab-jeans" aria-controls="panel-jeans" aria-selected="false" tabindex="-1" data-i18n="sizes.jeans">Jeans</button>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="panel-tops" aria-labelledby="tab-tops" tabindex="0"></div>
+      <div class="tabs__panel" role="tabpanel" id="panel-jeans" aria-labelledby="tab-jeans" tabindex="0" hidden></div>
+
+      <p class="modal__note" data-i18n="sizes.note">Garment measurements in cm. Oversized fit — size down for a closer fit.</p>
+    </div>
+  </div>
+
+  <!-- ============ БЫСТРЫЙ ПРОСМОТР ТОВАРА ============
+       Открывается кликом по карточке каталога. Заполняет main.js → initQuickView -->
+  <div class="modal modal--qv" id="quickview" hidden>
+    <div class="modal__backdrop" data-close-qv></div>
+    <div class="qv" role="dialog" aria-modal="true" aria-labelledby="qv-name" tabindex="-1">
+      <button type="button" class="icon-btn qv__close" data-close-qv aria-label="Close quick view" data-i18n-attr="aria-label:qv.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div class="qv__media" id="qv-media"></div>
+      <div class="qv__info">
+        <p class="qv__sku"><span data-i18n="qv.sku">Article</span> <span id="qv-sku"></span></p>
+        <h2 class="display qv__name" id="qv-name"></h2>
+        <p class="qv__type" id="qv-type"></p>
+        <p class="qv__price" id="qv-price"></p>
+        <p class="qv__desc" id="qv-desc"></p>
+        <dl class="qv__facts">
+          <div><dt data-i18n="qv.color">Colour</dt><dd id="qv-color"></dd></div>
+          <div><dt data-i18n="qv.material">Fabric</dt><dd id="qv-material"></dd></div>
+        </dl>
+        <fieldset class="sizes qv__sizes" id="qv-sizes"></fieldset>
+        <p class="card__hint" id="qv-hint" aria-live="polite"></p>
+        <button type="button" class="btn btn--primary chrome-sweep qv__add" id="qv-add">
+          <span data-i18n="qv.add">Add to bag</span>
+        </button>
+        <button type="button" class="qv__guide" id="qv-guide" data-open-sizes data-i18n="qv.sizeGuide">Size guide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомление «Добавлено в корзину» -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- GSAP + ScrollTrigger (анимации по скроллу) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis: мягкий инерционный скролл (только десктоп, без «меньше движения») -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- Порядок важен: сначала данные, потом словарь, потом логика -->
+  <script src="js/products.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
